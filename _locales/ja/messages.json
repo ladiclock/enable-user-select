@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "この拡張機能を有効にすると、テキストの選択やコピーが制限されているウェブページでも、自由にテキストを選択してコピーできるようになります。",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "ページを新しいタブにコピー"
     }
 }

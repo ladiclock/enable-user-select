@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Įgalinus šį plėtinį, galite laisvai žymėti ir kopijuoti tekstą tinklalapiuose, kuriuose teksto žymėjimas gali būti apribotas.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Kopijuoti puslapį į naują skirtuką"
     }
 }

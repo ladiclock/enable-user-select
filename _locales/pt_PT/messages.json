@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Ativar esta extensão permite-lhe selecionar e copiar texto livremente em páginas web que possam ter restrições na seleção de texto.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Copiar página para um novo separador"
     }
 }

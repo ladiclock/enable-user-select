@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "इस एक्सटेंशन को सक्षम करने से आप उन वेब पेजों पर स्वतंत्र रूप से टेक्स्ट को चुन और कॉपी कर सकते हैं जहाँ टेक्स्ट चयन प्रतिबंधित हो सकता है।",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "पेज को नए टैब में कॉपी करें"
     }
 }

@@ -10,76 +10,102 @@
     </head>
 
     <body>
-        <h1>
-            <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2.5"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-text-cursor-input preview-icon"
-            >
-                <path d="M12 20h-1a2 2 0 0 1-2-2 2 2 0 0 1-2 2H6" />
-                <path d="M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7" />
-                <path d="M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1" />
-                <path d="M6 4h1a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1" />
-                <path d="M9 6v12" />
-            </svg>
-            <span data-i18n="extensionName">Enable User Select</span>
-        </h1>
+        <header>
+            <span class="logo" aria-hidden="true">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-text-cursor-input preview-icon"
+                    >
+                    <path d="M12 20h-1a2 2 0 0 1-2-2 2 2 0 0 1-2 2H6" />
+                    <path d="M13 8h7a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-7" />
+                    <path d="M5 16H4a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h1" />
+                    <path d="M6 4h1a2 2 0 0 1 2 2 2 2 0 0 1 2-2h1" />
+                    <path d="M9 6v12" />
+                </svg>
+            </span>
+            <div class="heading">
+                <h1 data-i18n="extensionName">Enable User Select</h1>
+                <p id="site-host" dir="ltr" hidden></p>
+            </div>
+        </header>
 
-        <div class="toggle-container">
-            <label for="main-toggle" class="toggle-label">
-                <span data-i18n="toggleNormalLabel">Enable text selection</span>
-                <div class="toggle" role="switch">
-                    <input type="checkbox" id="main-toggle" class="toggle-input" />
-                    <span class="toggle-slider"></span>
+        <main>
+            <section class="card">
+                <label class="row">
+                    <span class="row-title" data-i18n="toggleNormalLabel">Enable text selection</span>
+                    <span class="toggle">
+                        <input type="checkbox" id="main-toggle" class="toggle-input" role="switch" />
+                        <span class="toggle-slider"></span>
+                    </span>
+                </label>
+            </section>
+
+            <section class="card">
+                <div class="row">
+                    <label class="row-main" for="aggressive-toggle">
+                        <span class="row-title" data-i18n="toggleSiteAggressiveLabel">Aggressive mode on this site</span>
+                    </label>
+                    <span class="toggle">
+                        <input type="checkbox" id="aggressive-toggle" class="toggle-input" role="switch" aria-describedby="aggressive-desc" />
+                        <span class="toggle-slider"></span>
+                    </span>
+                    <small id="aggressive-desc" class="row-description" data-i18n="toggleAggressiveDesc">
+                        Unblocks sites that use JavaScript to disable selection. Use only if normal mode doesn't work —
+                        this may break some interactive pages.
+                    </small>
                 </div>
-            </label>
-        </div>
 
-        <div class="toggle-container">
-            <label for="aggressive-toggle" class="toggle-label">
-                <span data-i18n="toggleAggressiveLabel">Aggressive mode</span>
-                <div class="toggle" role="switch">
-                    <input type="checkbox" id="aggressive-toggle" class="toggle-input" />
-                    <span class="toggle-slider"></span>
+                <label class="row" id="global-aggressive-row" hidden>
+                    <span class="row-title" data-i18n="toggleGlobalAggressiveLabel">Aggressive mode on all sites</span>
+                    <span class="toggle">
+                        <input type="checkbox" id="global-aggressive-toggle" class="toggle-input" role="switch" />
+                        <span class="toggle-slider"></span>
+                    </span>
+                </label>
+
+                <div class="row row-stacked">
+                    <label class="row-title" for="menu-select" data-i18n="menuLabel">Unlock right-click on this site</label>
+                    <select id="menu-select">
+                        <option value="off" data-i18n="menuOff">Off</option>
+                        <option value="shift" data-i18n="menuShift">With Shift held</option>
+                        <option value="always" data-i18n="menuAlways">Always</option>
+                    </select>
                 </div>
-            </label>
-            <small class="toggle-description" data-i18n="toggleAggressiveDesc">
-                Unblocks sites that use JavaScript to disable selection. Use only if normal mode doesn't work — this may
-                break some interactive pages.
-            </small>
-        </div>
+            </section>
 
-        <button id="capture-btn" class="action-btn">
-            <svg
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="2"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-                class="lucide lucide-files preview-icon"
-            >
-                <path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" />
-                <path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z" />
-                <path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1" />
-            </svg>
-            <span>Copy Page to New Tab</span>
-        </button>
+            <button type="button" id="capture-btn" class="action-btn">
+                <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="18"
+                    height="18"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    class="lucide lucide-files preview-icon"
+                    >
+                    <path d="M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8" />
+                    <path d="M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z" />
+                    <path d="M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1" />
+                </svg>
+                <span data-i18n="captureButton">Copy Page to New Tab</span>
+            </button>
+        </main>
 
-        <div class="info-box" role="region" data-i18n="infoBoxText">
+        <footer class="info-box" data-i18n="infoBoxText">
             Enabling this extension allows you to freely select and copy text on web pages that may have restricted text
             selection.
-        </div>
+        </footer>
 
         <script src="popup.js"></script>
     </body>

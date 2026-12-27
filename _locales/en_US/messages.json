@@ -22,5 +22,26 @@
     "infoBoxText": {
         "message": "Enabling this extension allows you to freely select and copy text on web pages that may have restricted text selection.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Copy Page to New Tab"
+    },
+    "toggleSiteAggressiveLabel": {
+        "message": "Aggressive mode on this site"
+    },
+    "toggleGlobalAggressiveLabel": {
+        "message": "Aggressive mode on all sites"
+    },
+    "menuLabel": {
+        "message": "Unlock right-click on this site"
+    },
+    "menuOff": {
+        "message": "Off"
+    },
+    "menuShift": {
+        "message": "With Shift held"
+    },
+    "menuAlways": {
+        "message": "Always"
     }
 }

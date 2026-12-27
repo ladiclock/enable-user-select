@@ -15,66 +15,77 @@ document.addEventListener("DOMContentLoaded", () => {
         if (localizedMessage) element.textContent = localizedMessage;
     });
 
+    const $ = (id) => document.getElementById(id);
     const ui = {
-        checkbox: document.getElementById("main-toggle"),
-        aggressiveBox: document.getElementById("aggressive-toggle"),
-        captureBtn: document.getElementById("capture-btn"),
+        checkbox: $("main-toggle"),
+        hostname: $("site-host"),
+        aggressiveBox: $("aggressive-toggle"),
+        globalRow: $("global-aggressive-row"),
+        globalBox: $("global-aggressive-toggle"),
+        menu: $("menu-select"),
+        captureBtn: $("capture-btn"),
     };
 
     // ==========================================
-    // 2. STATE UPDATES
+    // 2. SETTINGS
     // ==========================================
 
-    /**
-     * Enables/disables the aggressive-mode checkbox based on the main toggle.
-     * @param {boolean} enabled
-     */
-    function syncAggressiveAvailability(enabled) {
-        ui.aggressiveBox.disabled = !enabled;
-        ui.aggressiveBox.closest("label")?.classList.toggle("disabled", !enabled);
+    let key = null; // "site:<hostname>", null on browser pages
+    let own = {};
+    let enabled = true;
+    let globalAggressive = false;
+
+    function render() {
+        const siteOn = enabled && key !== null;
+        ui.checkbox.checked = enabled;
+        ui.aggressiveBox.checked = globalAggressive || own.aggressive === true;
+        ui.aggressiveBox.disabled = !siteOn || globalAggressive;
+        ui.globalRow.hidden = !globalAggressive;
+        ui.globalBox.checked = globalAggressive;
+        ui.menu.value = own.menu || "off";
+        ui.menu.disabled = !siteOn;
+        [ui.aggressiveBox, ui.menu].forEach((el) => el.closest(".row").classList.toggle("disabled", el.disabled));
     }
 
-    /**
-     * Broadcasts state changes to the background script and active tab.
-     * @param {boolean} enabled
-     * @param {boolean} aggressive
-     */
-    function broadcastState(enabled, aggressive) {
-        chrome.action.setIcon({
-            path: enabled ? "images/icon-48.png" : "images/icon-48-disabled.png",
-        });
-
-        chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-            if (tabs[0]?.id) {
-                chrome.tabs.sendMessage(
-                    tabs[0].id,
-                    {
-                        userSelectEnabled: enabled,
-                        aggressiveMode: aggressive,
-                    },
-                    () => chrome.runtime.lastError,
-                );
-            }
-        });
+    function saveSite(changes) {
+        own = { ...own, ...changes };
+        delete own.disabled; // Left over from the removed "Enable on this site" switch.
+        if (!own.aggressive) delete own.aggressive;
+        if (own.menu === "off") delete own.menu;
+        if (Object.keys(own).length) chrome.storage.sync.set({ [key]: own });
+        else chrome.storage.sync.remove(key);
+        render();
     }
 
-    chrome.storage.sync.get(["userSelectEnabled", "aggressiveMode"], (data) => {
-        ui.checkbox.checked = data.userSelectEnabled !== false;
-        ui.aggressiveBox.checked = data.aggressiveMode === true;
-        syncAggressiveAvailability(ui.checkbox.checked);
-        broadcastState(ui.checkbox.checked, ui.aggressiveBox.checked);
+    chrome.tabs.query({ active: true, currentWindow: true }, ([tab]) => {
+        if (tab?.url?.startsWith("http")) {
+            const { hostname } = new URL(tab.url);
+            key = `site:${hostname}`;
+            ui.hostname.textContent = hostname;
+            ui.hostname.title = hostname;
+            ui.hostname.hidden = false;
+        }
+        const keys = ["userSelectEnabled", "aggressiveMode"].concat(key || []);
+        chrome.storage.sync.get(keys, (data) => {
+            enabled = data.userSelectEnabled !== false;
+            globalAggressive = data.aggressiveMode === true;
+            own = (key && data[key]) || {};
+            render();
+        });
     });
 
     ui.checkbox.addEventListener("change", () => {
-        chrome.storage.sync.set({ userSelectEnabled: ui.checkbox.checked });
-        syncAggressiveAvailability(ui.checkbox.checked);
-        broadcastState(ui.checkbox.checked, ui.aggressiveBox.checked);
+        enabled = ui.checkbox.checked;
+        chrome.storage.sync.set({ userSelectEnabled: enabled });
+        render();
     });
-
-    ui.aggressiveBox.addEventListener("change", () => {
-        chrome.storage.sync.set({ aggressiveMode: ui.aggressiveBox.checked });
-        broadcastState(ui.checkbox.checked, ui.aggressiveBox.checked);
+    ui.globalBox.addEventListener("change", () => {
+        globalAggressive = ui.globalBox.checked;
+        chrome.storage.sync.set({ aggressiveMode: globalAggressive });
+        render();
     });
+    ui.aggressiveBox.addEventListener("change", () => saveSite({ aggressive: ui.aggressiveBox.checked }));
+    ui.menu.addEventListener("change", () => saveSite({ menu: ui.menu.value }));
 
     // ==========================================
     // 3. PAGE CAPTURE LOGIC
@@ -89,7 +100,7 @@ document.addEventListener("DOMContentLoaded", () => {
                 return alert("Cannot capture internal browser pages (e.g., chrome:// or Chrome Web Store).");
             }
 
-            chrome.tabs.sendMessage(tab.id, { action: "PING" }, async () => {
+            chrome.tabs.sendMessage(tab.id, { action: "PING" }, { frameId: 0 }, async () => {
                 if (chrome.runtime.lastError) {
                     try {
                         await chrome.scripting.executeScript({
@@ -107,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function executeCapture(tab) {
-        chrome.tabs.sendMessage(tab.id, { action: "CAPTURE_CLEAN_PAGE" }, (response) => {
+        chrome.tabs.sendMessage(tab.id, { action: "CAPTURE_CLEAN_PAGE" }, { frameId: 0 }, (response) => {
             if (chrome.runtime.lastError || !response?.html) return fallbackToRawFetch(tab);
             openViewer(response.html, response.title || tab.title);
         });
@@ -121,6 +132,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function openViewer(html, title) {
-        chrome.runtime.sendMessage({ action: "OPEN_VIEWER", html, title });
+        chrome.runtime.sendMessage({ action: "OPEN_VIEWER", html, title }, (response) => {
+            if (!response?.ok) alert(`Could not open the copy. ${response?.error || ""}`);
+        });
     }
 });

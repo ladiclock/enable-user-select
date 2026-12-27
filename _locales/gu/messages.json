@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "આ એક્સ્ટેંશન સક્ષમ કરવાથી તમે મર્યાદિત ટેક્સ્ટ પસંદગીવાળા વેબ પૃષ્ઠો પર મુક્તપણે ટેક્સ્ટ પસંદ અને કોપી કરી શકો છો.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "પેજને નવી ટૅબમાં કૉપિ કરો"
     }
 }

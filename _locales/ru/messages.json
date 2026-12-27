@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Включение этого расширения позволит вам свободно выделять и копировать текст на веб-страницах, где стандартное выделение заблокировано.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Скопировать страницу в новую вкладку"
     }
 }

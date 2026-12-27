@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Bật tiện ích mở rộng này cho phép bạn tự do chọn và sao chép văn bản trên các trang web có thể đã bị hạn chế sao chép.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Sao chép trang sang thẻ mới"
     }
 }

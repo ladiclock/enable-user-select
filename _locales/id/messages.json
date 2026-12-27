@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Mengaktifkan ekstensi ini memungkinkan Anda untuk bebas memilih dan menyalin teks pada halaman web yang mungkin memiliki pembatasan seleksi teks.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Salin halaman ke tab baru"
     }
 }

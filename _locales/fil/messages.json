@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Ang pag-enable sa extension na ito ay nagpapahintulot sa iyo na malayang pumili at kumopya ng teksto sa mga web page na may pinaghihigpitang pagpili ng teksto.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Kopyahin ang page sa bagong tab"
     }
 }

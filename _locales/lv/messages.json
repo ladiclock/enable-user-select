@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Šī paplašinājuma iespējošana ļauj brīvi iezīmēt un kopēt tekstu tīmekļa lapās, kurās var būt ierobežota teksta izvēle.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Kopēt lapu jaunā cilnē"
     }
 }

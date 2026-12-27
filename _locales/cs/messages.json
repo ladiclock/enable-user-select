@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Povolení tohoto rozšíření vám umožní svobodně vybírat a kopírovat text na webových stránkách, které mohou mít výběr textu omezen.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Zkopírovat stránku na novou kartu"
     }
 }

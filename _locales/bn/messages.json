@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "এই এক্সটেনশনটি চালু করলে আপনি যেসব ওয়েব পেজে টেক্সট নির্বাচন সীমাবদ্ধ করা আছে, সেখানেও অবাধে টেক্সট নির্বাচন এবং কপি করতে পারবেন।",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "পৃষ্ঠাটি নতুন ট্যাবে কপি করুন"
     }
 }

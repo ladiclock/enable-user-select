@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Bu uzantıyı etkinleştirmek, metin seçimi kısıtlanmış olabilecek web sayfalarında metni özgürce seçmenize ve kopyalamanıza olanak tanır.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Sayfayı yeni sekmeye kopyala"
     }
 }

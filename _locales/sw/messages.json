@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Kuwezesha kiendelezi hiki hukuruhusu kuchagua na kunakili maandishi kwa uhuru kwenye kurasa za wavuti ambazo zinaweza kuwa na uteuzi mdogo wa maandishi.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Nakili ukurasa kwenye kichupo kipya"
     }
 }

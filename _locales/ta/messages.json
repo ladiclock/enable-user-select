@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "இந்த நீட்டிப்பை இயக்குவதன் மூலம், உரை தேர்வு கட்டுப்படுத்தப்பட்டுள்ள வலைப்பக்கங்களிலும் நீங்கள் சுதந்திரமாக உரையைத் தேர்ந்தெடுத்து நகலெடுக்கலாம்.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "பக்கத்தைப் புதிய தாவலில் நகலெடு"
     }
 }

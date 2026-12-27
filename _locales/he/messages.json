@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "הפעלת תוסף זה מאפשרת לך לבחור ולהעתיק טקסט באופן חופשי בדפי אינטרנט שבהם בחירת הטקסט מוגבלת או חסומה.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "העתקת הדף לכרטיסייה חדשה"
     }
 }

@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Włączenie tego rozszerzenia pozwala na swobodne zaznaczanie i kopiowanie tekstu na stronach internetowych, które mogą mieć ograniczone zaznaczanie tekstu.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Skopiuj stronę do nowej karty"
     }
 }

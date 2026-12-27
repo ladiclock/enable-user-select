@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Omogočanje te razširitve vam omogoča prosto izbiranje in kopiranje besedila na spletnih straneh, ki imajo morda omejeno izbiro besedila.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Kopiraj stran v nov zavihek"
     }
 }

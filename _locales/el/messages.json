@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Η ενεργοποίηση αυτής της επέκτασης σας επιτρέπει να επιλέγετε και να αντιγράφετε ελεύθερα κείμενο σε ιστοσελίδες που ενδέχεται να έχουν περιορισμούς στην επιλογή κειμένου.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Αντιγραφή σελίδας σε νέα καρτέλα"
     }
 }

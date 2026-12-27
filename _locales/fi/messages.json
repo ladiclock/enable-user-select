@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Tämän laajennuksen ottaminen käyttöön mahdollistaa tekstin vapaan valinnan ja kopioinnin verkkosivuilla, joissa tekstin valintaa on rajoitettu.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Kopioi sivu uuteen välilehteen"
     }
 }

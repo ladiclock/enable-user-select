@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "啟用此擴充功能可以讓您在受到文字選擇限制的網頁上，自由地選擇並複製文字。",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "將網頁複製到新分頁"
     }
 }
