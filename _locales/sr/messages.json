@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Омогућавање овог проширења вам омогућава да слободно бирате и копирате текст на веб страницама које можда имају ограничен избор текста.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Копирај страницу у нову картицу"
     }
 }

@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Activarea acestei extensii vă permite să selectați și să copiați liber textul de pe paginile web care pot avea selectarea textului restricționată.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Copiază pagina într-o filă nouă"
     }
 }

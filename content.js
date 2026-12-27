@@ -1,202 +1,232 @@
 /**
- * @fileoverview Content script for unlocking text selection and right-click menus.
- * Injected at document_start to catch elements before they render.
+ * @fileoverview Content script: unlocks text selection and, per site, the browser's context menu.
+ * Injected at document_start so its event listeners are registered before the page's own.
  */
+(() => {
+    if (window.__enableUserSelect) return;
+    window.__enableUserSelect = true;
 
-// ==========================================
-// 1. CONFIGURATION & CONSTANTS
-// ==========================================
+    const STYLES = `*, *::before, *::after, html, body {
+        -webkit-user-select: text !important;
+        -moz-user-select: text !important;
+        user-select: text !important;
+    }`;
 
-const TARGET_SELECTORS = `
-    html, html *, body, body *,
-    article, section, main, aside, header, footer, nav, figure, figcaption, blockquote, q, img,
-    p, span, div, b, em, i, a, strong, sub, sup, small, cite, dfn, abbr, kbd, samp, var, del, ins, s, u,
-    h1, h2, h3, h4, h5, h6, label, legend, summary, details, code, pre, mark, time,
-    ul, ol, li, dl, dt, dd, table, caption, tbody, tfoot, thead, tr, th, td,
-    *, *::before, *::after
-`.trim();
+    // Keeps the selection highlight visible on pages that make it transparent.
+    const HIGHLIGHT_STYLES = `*::selection {
+        background-color: Highlight !important;
+        color: HighlightText !important;
+    }`;
 
-const CSS_RULES = `
-    -webkit-user-select: text !important;
-    -moz-user-select: text !important;
-    -ms-user-select: text !important;
-    user-select: text !important;
-`;
+    const state = { enabled: false, aggressive: false, menu: "off" };
+    const style = document.createElement("style");
+    style.id = "userSelectBase";
 
-const FULL_STYLES = `${TARGET_SELECTORS} { \n${CSS_RULES}\n}`;
+    const shadowStyles = new Map(); // ShadowRoot -> injected <style>
+    let observer = null;
+    let site = null;
 
-const RESTRICTIVE_EVENTS = ["copy", "cut", "select", "selectstart"];
-
-const baseStyle = document.createElement("style");
-baseStyle.id = "userSelectBase";
-baseStyle.textContent = FULL_STYLES;
-
-const aggressiveStyle = document.createElement("style");
-aggressiveStyle.id = "userSelectAggressive";
-aggressiveStyle.textContent = FULL_STYLES;
-
-let protectionObserver = null;
-
-// ==========================================
-// 2. CORE DOM MANIPULATION
-// ==========================================
-
-/**
- * Safely appends a style element to the head or document element.
- * @param {HTMLElement} styleEl
- */
-function safeInjectStyle(styleEl) {
-    const parent = document.head || document.documentElement;
-    if (parent && !parent.contains(styleEl)) parent.appendChild(styleEl);
-}
-
-/**
- * Stops event propagation for events typically used to block selection.
- * @param {Document|ShadowRoot} root
- */
-function unlockEvents(root = document) {
-    RESTRICTIVE_EVENTS.forEach((evt) => {
-        root.addEventListener(
-            evt,
-            (e) => {
-                e.stopPropagation();
-                e.stopImmediatePropagation();
-            },
-            true,
-        );
-    });
-}
-
-/**
- * Recursively traverses nodes to unlock Shadow DOMs.
- * @param {Node} node
- */
-function unlockShadow(node) {
-    if (!node) return;
-
-    if (node.shadowRoot) {
-        unlockEvents(node.shadowRoot);
-        const st = document.createElement("style");
-        st.textContent = FULL_STYLES;
-        node.shadowRoot.appendChild(st);
-    }
-
-    if (node.childNodes) node.childNodes.forEach((c) => unlockShadow(c));
-}
-
-/**
- * Ensures CSS is reapplied if removed by page scripts and monitors new nodes.
- * @param {HTMLElement} styleEl
- */
-function aggressiveCSSProtection(styleEl) {
-    if (protectionObserver) protectionObserver.disconnect();
-
-    protectionObserver = new MutationObserver((mutations) => {
-        safeInjectStyle(styleEl);
-
-        for (const mutation of mutations) {
-            for (const node of mutation.addedNodes) {
-                if (node.nodeType === Node.ELEMENT_NODE) unlockShadow(node);
-            }
+    const isAggressive = () => state.enabled && state.aggressive;
+    const blockSelectionHandlers = (e) => {
+        if (isAggressive()) e.stopImmediatePropagation();
+    };
+    const blockMenuHandlers = (e) => {
+        if (state.enabled && (state.menu === "always" || (state.menu === "shift" && e.shiftKey))) {
+            e.stopImmediatePropagation();
         }
-    });
+    };
+    // Hide Select All / Copy / Cut / Paste shortcuts from the page, so it cannot cancel them.
+    const blockShortcutHandlers = (e) => {
+        if (!isAggressive() || e.altKey || !(e.ctrlKey || e.metaKey)) return;
+        const isClipboardKey = ["KeyA", "KeyC", "KeyV", "KeyX"].includes(e.code) || /^[acvx]$/i.test(e.key);
+        if (isClipboardKey || e.code === "Insert") e.stopImmediatePropagation();
+    };
+    // Some pages clear the selection as soon as the mouse is released. Other releases are left alone.
+    const protectSelection = (e) => {
+        const selection = window.getSelection();
+        if (isAggressive() && !selection.isCollapsed && selection.containsNode(e.composedPath()[0], true)) {
+            e.stopImmediatePropagation();
+        }
+    };
+    // Only drags of selected text or images, so drag-and-drop interfaces keep working.
+    const blockDragHandlers = (e) => {
+        if (!isAggressive()) return;
+        const target = e.composedPath()[0];
+        const selection = window.getSelection();
+        const draggingSelection = !selection.isCollapsed && selection.containsNode(target, true);
+        if (draggingSelection || target.nodeName === "IMG") e.stopImmediatePropagation();
+    };
 
-    protectionObserver.observe(document.documentElement || document, {
-        childList: true,
-        subtree: true,
-    });
-}
+    ["copy", "cut", "paste", "select", "selectstart"].forEach((evt) =>
+        window.addEventListener(evt, blockSelectionHandlers, true),
+    );
+    window.addEventListener("keydown", blockShortcutHandlers, true);
+    ["mouseup", "pointerup"].forEach((evt) => window.addEventListener(evt, protectSelection, true));
+    window.addEventListener("dragstart", blockDragHandlers, true);
+    window.addEventListener("contextmenu", blockMenuHandlers, true);
 
-/**
- * Main toggle logic for applying or removing extensions rules.
- * @param {boolean} enabled
- * @param {boolean} aggressive
- */
-function applySettings(enabled, aggressive) {
-    [baseStyle, aggressiveStyle].forEach((s) => {
-        if (s.parentNode) s.parentNode.removeChild(s);
-    });
+    // ==========================================
+    // Invisible overlays and pointer-events: none
+    // ==========================================
 
-    if (protectionObserver) {
-        protectionObserver.disconnect();
-        protectionObserver = null;
+    const patched = new Map(); // element -> its original inline pointer-events
+    let scanned = new WeakSet();
+
+    function setPointerEvents(el, value) {
+        if (!patched.has(el)) {
+            patched.set(el, [
+                el.style.getPropertyValue("pointer-events"),
+                el.style.getPropertyPriority("pointer-events"),
+            ]);
+        }
+        el.style.setProperty("pointer-events", value, "important");
     }
 
-    if (!enabled) return;
-
-    safeInjectStyle(baseStyle);
-
-    if (aggressive) {
-        safeInjectStyle(aggressiveStyle);
-        unlockEvents(document);
-        unlockShadow(document.documentElement);
-        aggressiveCSSProtection(aggressiveStyle);
+    function restorePointerEvents() {
+        patched.forEach(([value, priority], el) => el.style.setProperty("pointer-events", value, priority));
+        patched.clear();
+        scanned = new WeakSet();
     }
-}
 
-// ==========================================
-// 3. SNAPSHOT GENERATOR
-// ==========================================
+    const hasOwnText = (el) =>
+        Array.from(el.childNodes).some((n) => n.nodeType === Node.TEXT_NODE && n.textContent.trim() !== "");
 
-/**
- * Clones the page, removes scripts/restrictions, and returns clean HTML.
- * @returns {string} Cleaned HTML string
- */
-function generateCleanSnapshot() {
-    const clone = document.documentElement.cloneNode(true);
-
-    let base = clone.querySelector("head base");
-    if (!base) {
-        base = document.createElement("base");
-        const head = clone.querySelector("head") || clone;
-        head.insertBefore(base, head.firstChild);
+    // An empty, see-through, positioned <div> or <span> lying on top of some text.
+    function isOverlay(el, x, y) {
+        if (!["DIV", "SPAN"].includes(el.nodeName) || el.children.length || el.textContent.trim()) return false;
+        if (el.shadowRoot || el.isContentEditable || el.hasAttribute("role")) return false;
+        const css = getComputedStyle(el);
+        if (css.position !== "absolute" && css.position !== "fixed") return false;
+        if (css.cursor === "pointer") return false;
+        const seeThrough =
+            css.opacity === "0" ||
+            (css.backgroundImage === "none" && /^(transparent|rgba\(.*, 0\))$/.test(css.backgroundColor));
+        return seeThrough && document.elementsFromPoint(x, y).some((other) => other !== el && hasOwnText(other));
     }
-    base.href = window.location.href;
 
-    clone.querySelectorAll("script, noscript, iframe").forEach((el) => el.remove());
+    // Text with pointer-events: none is never an event target, so look for it from its container.
+    function enableTextInside(container) {
+        if (scanned.has(container) || !container.querySelectorAll) return;
+        scanned.add(container);
+        const elements = container.querySelectorAll("*");
+        for (let i = 0; i < Math.min(elements.length, 500); i++) {
+            const el = elements[i];
+            if (!hasOwnText(el)) continue;
+            const css = getComputedStyle(el);
+            // Positioned ones are usually watermarks or tooltips, which would then cover the real content.
+            if (css.pointerEvents !== "none" || css.position === "absolute" || css.position === "fixed") continue;
+            if (css.visibility !== "hidden" && css.opacity !== "0") setPointerEvents(el, "auto");
+        }
+    }
 
-    clone.querySelectorAll("*").forEach((el) => {
-        Array.from(el.attributes).forEach((attr) => {
-            if (attr.name.startsWith("on")) el.removeAttribute(attr.name);
+    // Runs on hover, so the page is already unlocked by the time the mouse button goes down.
+    const uncover = (e) => {
+        if (!isAggressive()) return;
+        const target = e.composedPath()[0];
+        if (target.nodeType !== Node.ELEMENT_NODE) return;
+        if (isOverlay(target, e.clientX, e.clientY)) setPointerEvents(target, "none");
+        else enableTextInside(target);
+    };
+    ["pointerover", "pointerdown", "contextmenu"].forEach((evt) => window.addEventListener(evt, uncover, true));
+
+    function unlockShadow(node) {
+        const root = node.shadowRoot;
+        if (root) {
+            if (!shadowStyles.has(root)) {
+                const st = style.cloneNode(true);
+                st.removeAttribute("id");
+                shadowStyles.set(root, st);
+                // "select" does not leave the shadow root, so it needs its own listener.
+                root.addEventListener("select", blockSelectionHandlers, true);
+            }
+            const st = shadowStyles.get(root);
+            st.textContent = style.textContent;
+            if (!st.isConnected) root.appendChild(st);
+            root.childNodes.forEach(unlockShadow);
+        }
+        node.childNodes.forEach(unlockShadow);
+    }
+
+    function injectStyle() {
+        const parent = document.head || document.documentElement;
+        if (parent && !style.isConnected) parent.appendChild(style);
+    }
+
+    function apply() {
+        observer?.disconnect();
+        observer = null;
+        style.remove();
+        shadowStyles.forEach((st) => st.remove());
+        restorePointerEvents();
+
+        if (!state.enabled) return;
+        style.textContent = state.aggressive ? `${STYLES}\n${HIGHLIGHT_STYLES}` : STYLES;
+        injectStyle();
+
+        if (state.aggressive && document.documentElement) {
+            unlockShadow(document.documentElement);
+            observer = new MutationObserver((mutations) => {
+                injectStyle();
+                for (const m of mutations) {
+                    m.addedNodes.forEach((n) => n.nodeType === Node.ELEMENT_NODE && unlockShadow(n));
+                }
+            });
+            observer.observe(document.documentElement, { childList: true, subtree: true });
+        }
+    }
+
+    function load() {
+        const key = `site:${site}`;
+        chrome.storage.sync.get(["userSelectEnabled", "aggressiveMode", key], (data) => {
+            const own = data[key] || {};
+            state.enabled = data.userSelectEnabled !== false;
+            state.aggressive = data.aggressiveMode === true || own.aggressive === true;
+            state.menu = own.menu || "off";
+            apply();
         });
-        el.style.setProperty("user-select", "text", "important");
-        el.style.setProperty("-webkit-user-select", "text", "important");
-        el.style.setProperty("pointer-events", "auto", "important");
+    }
+
+    // Frames follow the settings of the site in the address bar, not their own.
+    chrome.runtime.sendMessage({ action: "GET_SITE" }, (response) => {
+        site = (!chrome.runtime.lastError && response?.site) || location.hostname;
+        load();
     });
 
-    return clone.outerHTML;
-}
+    chrome.storage.onChanged.addListener((changes, area) => {
+        if (area !== "sync" || site === null) return;
+        if (changes.userSelectEnabled || changes.aggressiveMode || changes[`site:${site}`]) load();
+    });
 
-// ==========================================
-// 4. INITIALIZATION & EVENT LISTENERS
-// ==========================================
+    function generateCleanSnapshot() {
+        const clone = document.documentElement.cloneNode(true);
 
-chrome.storage.sync.get(["userSelectEnabled", "aggressiveMode"], (data) => {
-    applySettings(data.userSelectEnabled !== false, data.aggressiveMode === true);
-});
+        let base = clone.querySelector("head base");
+        if (!base) {
+            base = document.createElement("base");
+            (clone.querySelector("head") || clone).prepend(base);
+        }
+        base.href = window.location.href;
 
-chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-    switch (msg.action) {
-        case "PING":
-            sendResponse({ status: "PONG" });
-            break;
+        clone.querySelectorAll("script, noscript, iframe").forEach((el) => el.remove());
+        clone.querySelectorAll("*").forEach((el) => {
+            Array.from(el.attributes).forEach((attr) => {
+                if (attr.name.startsWith("on")) el.removeAttribute(attr.name);
+            });
+            el.style?.setProperty("user-select", "text", "important");
+            el.style?.setProperty("-webkit-user-select", "text", "important");
+        });
 
-        case "CAPTURE_CLEAN_PAGE":
+        return "<!DOCTYPE html>" + clone.outerHTML;
+    }
+
+    chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+        if (msg.action === "PING") sendResponse({ status: "PONG" });
+        if (msg.action === "CAPTURE_CLEAN_PAGE") {
             try {
                 sendResponse({ html: generateCleanSnapshot(), title: document.title });
             } catch (err) {
-                console.error("Snapshot generation failed:", err);
                 sendResponse({ error: err.message });
             }
-            break;
-
-        default:
-            if (msg.userSelectEnabled !== undefined || msg.aggressiveMode !== undefined) {
-                chrome.storage.sync.get(["userSelectEnabled", "aggressiveMode"], (data) => {
-                    applySettings(data.userSelectEnabled !== false, data.aggressiveMode === true);
-                    sendResponse({ status: "settings_applied" });
-                });
-                return true;
-            }
-    }
-});
+        }
+    });
+})();

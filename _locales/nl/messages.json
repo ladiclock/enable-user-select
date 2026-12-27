@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Door deze extensie in te schakelen, kunt u vrijelijk tekst selecteren en kopiëren op webpagina's die mogelijk beperkte tekstselectie hebben.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Pagina kopiëren naar nieuw tabblad"
     }
 }

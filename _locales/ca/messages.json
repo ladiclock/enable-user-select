@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "L'habilitació d'aquesta extensió us permet seleccionar i copiar text lliurement a les pàgines web que puguin tenir la selecció de text restringida.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Copia la pàgina en una pestanya nova"
     }
 }

@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Aktivering av denne utvidelsen lar deg fritt markere og kopiere tekst på nettsider som kan ha begrenset tekstmarkering.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Kopier siden til en ny fane"
     }
 }

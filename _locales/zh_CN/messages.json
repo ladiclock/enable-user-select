@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "启用此扩展程序可以让你在受到文本选择限制的网页上，自由地选择并复制文本。",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "将页面复制到新标签页"
     }
 }

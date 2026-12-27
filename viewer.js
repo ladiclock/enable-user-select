@@ -4,15 +4,17 @@
  */
 
 document.addEventListener("DOMContentLoaded", () => {
-    chrome.storage.local.get(["capturedHTML", "capturedTitle"], (data) => {
+    const key = `capture_${new URLSearchParams(location.search).get("id")}`;
+    chrome.storage.local.get(key, (stored) => {
+        const data = stored[key] || {};
         const frame = document.getElementById("clean-frame");
 
-        if (data.capturedTitle) document.title = `Clean View: ${data.capturedTitle}`;
+        if (data.title) document.title = `Clean View: ${data.title}`;
         else document.title = "Clean View";
 
-        if (data.capturedHTML) {
-            frame.srcdoc = data.capturedHTML;
-            chrome.storage.local.remove(["capturedHTML", "capturedTitle"]);
+        if (data.html) {
+            frame.srcdoc = data.html;
+            chrome.storage.local.remove(key);
         } else {
             frame.srcdoc = `
                 <div style="font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif; padding: 2rem; text-align: center;">

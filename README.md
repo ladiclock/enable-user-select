@@ -6,19 +6,6 @@
 
 Forces the `user-select` property to be enabled on all elements, so you can select and copy text on web pages that restrict it. It is available as a Chrome extension, a Safari extension (built with Xcode), a userscript, and a bookmarklet.
 
-## 📋 Table of Contents
-
-- [Installation](#-installation)
-    - [Chrome, Edge & Firefox](#chrome-edge--firefox)
-    - [Safari extension (macOS & iOS)](#safari-extension-macos--ios)
-    - [Userscript](#userscript)
-    - [Bookmarklet](#bookmarklet)
-- [Usage](#-usage)
-- [Limitations](#%EF%B8%8F-limitations)
-- [Building the Safari extension](#%EF%B8%8F-building-the-safari-extension)
-- [License](#-license)
-- [Contact](#-contact)
-
 ## 🔧 Installation
 
 ### Chrome, Edge & Firefox

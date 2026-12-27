@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "يتيح لك تفعيل هذه الإضافة تحديد النصوص ونسخها بحرية على صفحات الويب التي قد تفرض قيوداً على تحديد النصوص.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "نسخ الصفحة إلى علامة تبويب جديدة"
     }
 }

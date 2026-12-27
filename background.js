@@ -26,45 +26,33 @@ function getUserSelectEnabled(callback) {
     });
 }
 
-/**
- * Syncs the icon and notifies the tab when it becomes active.
- * @param {number} tabId
- */
-function handleTabActivation(tabId) {
-    chrome.tabs.get(tabId, (tab) => {
-        if (tab && tab.url && tab.url.startsWith("http")) {
-            getUserSelectEnabled((enabled) => {
-                updateIcon(enabled);
-                chrome.tabs.sendMessage(tabId, { userSelectEnabled: enabled }, () => {
-                    if (chrome.runtime.lastError) {
-                        console.warn("Message not delivered to tab:", chrome.runtime.lastError.message);
-                    }
-                });
-            });
-        }
-    });
-}
-
 // ==========================================
 // 2. EVENT LISTENERS
 // ==========================================
 
-getUserSelectEnabled(updateIcon);
-
-chrome.tabs.onActivated.addListener(({ tabId }) => handleTabActivation(tabId));
+const refreshIcon = () => getUserSelectEnabled(updateIcon);
+refreshIcon();
+chrome.runtime.onStartup.addListener(refreshIcon);
+chrome.runtime.onInstalled.addListener(refreshIcon);
+chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === "sync" && changes.userSelectEnabled) refreshIcon();
+});
 
 chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-    if (msg.action === "OPEN_VIEWER") {
-        chrome.storage.local.set(
-            {
-                capturedHTML: msg.html,
-                capturedTitle: msg.title,
-            },
-            () => {
-                chrome.tabs.create({ url: "viewer.html" });
-            },
-        );
+    if (msg.action === "GET_SITE") {
+        const url = sender.tab?.url;
+        sendResponse({ site: url ? new URL(url).hostname : null });
         return false;
+    }
+
+    if (msg.action === "OPEN_VIEWER") {
+        const id = crypto.randomUUID();
+        chrome.storage.local.set({ [`capture_${id}`]: { html: msg.html, title: msg.title } }, () => {
+            if (chrome.runtime.lastError) return sendResponse({ error: chrome.runtime.lastError.message });
+            chrome.tabs.create({ url: `viewer.html?id=${id}` });
+            sendResponse({ ok: true });
+        });
+        return true;
     }
 
     if (msg.action === "FETCH_RAW_PAGE") {

@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Selle laienduse lubamine võimaldab teil vabalt valida ja kopeerida teksti veebilehtedel, kus teksti valimine võib olla piiratud.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Kopeeri leht uuele vahelehele"
     }
 }

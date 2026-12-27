@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "ఈ ఎక్స్‌టెన్షన్‌ను ఎనేబుల్ చేయడం ద్వారా, టెక్స్ట్ సెలెక్షన్ పరిమితం చేయబడిన వెబ్ పేజీలలో కూడా మీరు స్వేచ్ఛగా టెక్స్ట్‌ను ఎంచుకుని, కాపీ చేసుకోవచ్చు.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "పేజీని కొత్త ట్యాబ్‌లోకి కాపీ చేయి"
     }
 }

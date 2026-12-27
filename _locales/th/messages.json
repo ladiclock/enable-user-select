@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "การเปิดใช้งานส่วนขยายนี้จะช่วยให้คุณสามารถเลือกและคัดลอกข้อความได้อย่างอิสระบนหน้าเว็บที่มีการจำกัดการเลือกข้อความไว้",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "คัดลอกหน้าไปยังแท็บใหม่"
     }
 }

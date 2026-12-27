@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "ഈ എക്സ്റ്റൻഷൻ പ്രവർത്തനക്ഷമമാക്കുന്നത് വഴി, ടെക്സ്റ്റ് സെലക്ഷൻ നിയന്ത്രിച്ചിട്ടുള്ള വെബ് പേജുകളിലും നിങ്ങൾക്ക് സ്വതന്ത്രമായി ടെക്സ്റ്റ് തിരഞ്ഞെടുക്കാനും കോപ്പി ചെയ്യാനും സാധിക്കും.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "പേജ് പുതിയ ടാബിലേക്ക് പകർത്തുക"
     }
 }

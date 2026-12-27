@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Ввімкнення цього розширення дозволить вам вільно виділяти та копіювати текст на веб-сторінках, де стандартне виділення заблоковано.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Копіювати сторінку в нову вкладку"
     }
 }

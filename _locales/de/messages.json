@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Wenn Sie diese Erweiterung aktivieren, können Sie Text auf Webseiten, die die Textauswahl einschränken, frei auswählen und kopieren.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Seite in neuen Tab kopieren"
     }
 }

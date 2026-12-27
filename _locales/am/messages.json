@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "ይህን ቅጥያ ማብራት የፅሁፍ ምርጫ በተገደበባቸው ድረ-ገጾች ላይ ፅሁፍን በነፃነት ለመምረጥ እና ለመቅዳት ያስችልዎታል።",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "ገጹን ወደ አዲስ ትር ቅዳ"
     }
 }

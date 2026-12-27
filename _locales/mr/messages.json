@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "हे एक्स्टेंशन सक्षम केल्याने आपण प्रतिबंधित मजकूर निवड असलेल्या वेब पृष्ठांवर मुक्तपणे मजकूर निवडू आणि कॉपी करू शकता.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "पेज नवीन टॅबमध्ये कॉपी करा"
     }
 }

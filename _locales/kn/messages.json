@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "ಈ ವಿಸ್ತರಣೆಯನ್ನು ಸಕ್ರಿಯಗೊಳಿಸುವುದರಿಂದ ನಿರ್ಬಂಧಿತ ಪಠ್ಯ ಆಯ್ಕೆ ಹೊಂದಿರುವ ವೆಬ್ ಪುಟಗಳಲ್ಲಿ ನೀವು ಮುಕ್ತವಾಗಿ ಪಠ್ಯವನ್ನು ಆಯ್ಕೆ ಮಾಡಬಹುದು ಮತ್ತು ನಕಲಿಸಬಹುದು.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "ಪುಟವನ್ನು ಹೊಸ ಟ್ಯಾಬ್‌ಗೆ ನಕಲಿಸಿ"
     }
 }

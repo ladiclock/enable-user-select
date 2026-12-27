@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Om du aktiverar det här tillägget kan du fritt markera och kopiera text på webbsidor som kan ha begränsad textmarkering.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Kopiera sidan till en ny flik"
     }
 }

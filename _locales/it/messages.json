@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "L'abilitazione di questa estensione ti consente di selezionare e copiare liberamente il testo sulle pagine web che potrebbero avere una selezione del testo limitata.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Copia pagina in una nuova scheda"
     }
 }

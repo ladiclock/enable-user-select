@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Mengaktifkan sambungan ini membolehkan anda bebas memilih dan menyalin teks pada halaman web yang mungkin mempunyai sekatan pilihan teks.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Salin halaman ke tab baharu"
     }
 }

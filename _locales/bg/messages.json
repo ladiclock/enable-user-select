@@ -22,5 +22,8 @@
     "infoBoxText": {
         "message": "Активирането на това разширение ви позволява свободно да избирате и копирате текст на уеб страници, които може да имат ограничен избор на текст.",
         "description": "General description text inside the information box at the bottom of the popup"
+    },
+    "captureButton": {
+        "message": "Копиране на страницата в нов раздел"
     }
 }
